@@ -2,12 +2,12 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jorge Pérez del Rey — Junior DevOps · Cloud &amp; Systems</title>
-<meta name="description" content="Jorge Pérez del Rey’s portfolio. Infrastructure, automation and security projects using Linux, Docker, Python and GitHub Actions. Experience, education and CV.">
+<meta name="description" content="Jorge Pérez del Rey’s portfolio. Infrastructure, automation and security projects using Linux, Docker, Terraform, Python and GitHub Actions. Experience, education and CV.">
 <meta name="theme-color" content="#0b0d0f"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="alternate" hreflang="es" href="index.html"><link rel="alternate" hreflang="en" href="en.html">
 <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link href="site.css" rel="stylesheet"><script src="site.js" defer></script></head>
+<link href="site.css?v=terraform-1" rel="stylesheet"><script src="site.js" defer></script></head>
 <body><a class="skip" href="#contenido">Skip to content</a>
 <header><div class="shell nav"><a href="#inicio" class="logo" aria-label="Jorge Pérez del Rey"><svg viewBox="0 0 64 36" aria-hidden="true"><path fill="currentColor" d="M7 3h18v19c0 7.6-4.4 11.7-12 11.7C6.4 33.7 1.8 30.2 1 24l7-1.6c.5 2.9 2.1 4.4 4.9 4.4 3.2 0 4.5-1.8 4.5-5.4V9.5H7zM30 3h13c7.2 0 11.8 3.8 11.8 10.6 0 6.7-4.9 10.7-12.1 10.7h-5V33H30zm7.7 6.6v8.2h5c2.8 0 4.5-1.6 4.5-4.2s-1.7-4-4.5-4z"/><path fill="var(--lime)" d="M51 27h11v6H51z"/></svg></a>
 <nav id="menu" aria-label="Main navigation"><a href="#inicio" aria-current="location">Home</a><a href="#proyectos" >Projects</a><a href="#experiencia" >Experience</a><a href="#formacion" >Education</a><a href="#contacto" class="contact-btn">Contact <svg aria-hidden="true" class="i i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav>
@@ -25,7 +25,18 @@
 <div class="stack"><ul class="shell tech" aria-label="Technologies"><li><span aria-hidden="true" class="i brand-icon" style="--brand:url('assets/icons/linux.svg')"></span>Linux</li><li><span aria-hidden="true" class="i brand-icon" style="--brand:url('assets/icons/docker.svg')"></span>Docker</li><li><span aria-hidden="true" class="i brand-icon" style="--brand:url('assets/icons/python.svg')"></span>Python</li><li><span aria-hidden="true" class="i brand-icon" style="--brand:url('assets/icons/githubactions.svg')"></span>GitHub Actions</li><li><span aria-hidden="true" class="i brand-icon" style="--brand:url('assets/icons/postgresql.svg')"></span>PostgreSQL</li><li><span aria-hidden="true" class="i brand-icon" style="--brand:url('assets/icons/git.svg')"></span>Git</li></ul></div>
 <section class="shell block" id="proyectos">
 <div class="section-head"><div><p class="kicker"><span>01</span> / Portfolio</p><h2>Selected projects<span>.</span></h2></div><a href="https://github.com/jorgemusin2005-droid?tab=repositories" class="textlink" target="_blank" rel="noopener noreferrer" >All on GitHub <svg aria-hidden="true" class="i i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-<div class="projects"><article class="project task">
+<div class="projects">
+<article class="project iac" id="terraform">
+  <img class="topology" src="assets/terraform-network.svg" width="568" height="336" loading="lazy" alt="Nginx serves React and routes requests to the Node.js API, the only service on both networks. The internal network contains PostgreSQL and Redis.">
+  <div class="p-info">
+    <div class="meta">Infrastructure as code</div>
+    <h3>Terraform + Docker</h3>
+    <p>I automated a local deployment of five containers and isolated PostgreSQL and Redis on an internal network. A second Terraform plan showed no changes. All 12 tasks survived a full restart.</p>
+    <ul class="tags"><li>Terraform</li><li>Docker</li><li>Nginx</li><li>PowerShell</li></ul>
+    <div class="dlinks"><a href="https://github.com/jorgemusin2005-droid/terraform-docker-infrastructure" class="button primary" target="_blank" rel="noopener noreferrer" ><span aria-hidden="true" class="i brand-icon" style="--brand:url('assets/icons/github.svg')"></span> View on GitHub</a><a href="https://github.com/jorgemusin2005-droid/terraform-docker-infrastructure/blob/main/docs/test-run.txt" class="textlink" target="_blank" rel="noopener noreferrer" >View all 12 checks <svg aria-hidden="true" class="i i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </div>
+</article>
+<article class="project task">
 <div class="media"><div class="frame"><div class="browser-bar"><i></i><i></i><i></i></div><img src="assets/images/board.jpg" alt="Kanban board with twelve fictional tasks" loading="lazy"></div></div>
 <div class="p-info"><div class="meta">Infrastructure</div><h3><button data-show="task" aria-haspopup="dialog" aria-controls="detail-task">Docker Compose Task Manager<span class="round"><svg aria-hidden="true" class="i i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></button></h3>
 <p>A Kanban board with five services, live health checks and integration tests through Nginx.</p><ul class="tags"><li>Docker Compose</li><li>React</li><li>PostgreSQL</li><li>Redis</li></ul></div></article>
