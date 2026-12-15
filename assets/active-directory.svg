@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="568" height="336" viewBox="0 0 568 336" role="img" aria-labelledby="label">
+<title id="label">oficina.test · DC01 / PC01 · DNS, DHCP, GPO, SMB</title>
+
+<defs>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#aed4c5" opacity=".16"/></pattern>
+  <linearGradient id="tint" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#1b2b26"/><stop offset="1" stop-color="#10181b"/></linearGradient>
+</defs>
+<rect width="568" height="336" rx="18" fill="url(#tint)"/>
+<rect width="568" height="336" rx="18" fill="url(#grid)"/>
+<rect x="14" y="14" width="540" height="216" rx="14" stroke="#698973" stroke-dasharray="5 5" fill="none"/>
+<g font-family="Consolas, Liberation Mono, monospace" font-size="17">
+ <text x="35" y="46" fill="#c6f796">oficina.test</text>
+ <text x="532" y="46" fill="#c9dbd8" text-anchor="end">192.168.56.0/24</text>
+</g>
+<g fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M194 134H374m-8-7 8 7-8 7m-164-14-8 7 8 7" stroke="#90c4c6"/>
+ <g stroke="#baff70">
+  <rect x="40" y="68" width="154" height="136" rx="14" fill="#172c21" stroke-width="1.6"/>
+  <rect x="93" y="87" width="48" height="15" rx="3"/><rect x="93" y="107" width="48" height="15" rx="3"/>
+  <path d="M101 94h2m-2 20h2m22-20h7m-7 20h7"/>
+ </g>
+ <g stroke="#9bd7ff">
+  <rect x="374" y="68" width="154" height="136" rx="14" fill="#152b38" stroke-width="1.6"/>
+  <rect x="425" y="87" width="52" height="31" rx="4"/><path d="M451 118v7m-12 0h24"/>
+ </g>
+</g>
+<g text-anchor="middle" font-family="Arial, Helvetica, sans-serif">
+ <g font-size="22" font-weight="700" fill="#f2f8f6"><text x="117" y="154">DC01</text><text x="451" y="154">PC01</text></g>
+ <g font-size="17"><text x="117" y="181" fill="#c6edb8">Windows Server</text><text x="451" y="181" fill="#acdeff">Windows 11</text></g>
+ <g fill="#e1ebe7" font-size="16"><text x="284" y="113">DNS · DHCP</text><text x="284" y="164">GPO · SMB</text></g>
+</g>
+<g font-family="Consolas, Liberation Mono, monospace" font-size="16" text-anchor="middle">
+ <rect x="21" y="258" width="129" height="48" rx="10" fill="#19313c" stroke="#6b9db9"/>
+ <text x="85" y="288" fill="#b9e2ff">ana.rios</text>
+ <rect x="198" y="258" width="148" height="48" rx="10" fill="#213825" stroke="#79985f"/>
+ <text x="272" y="288" fill="#d2efa9">GG_Ventas</text>
+ <rect x="394" y="258" width="152" height="48" rx="10" fill="#beff59"/>
+ <text x="470" y="288" fill="#102014" font-weight="bold">Pedidos · RW</text>
+ <path d="M160 282h27m-6-5 6 5-6 5m175-5h27m-6-5 6 5-6 5" fill="none" stroke="#beff59" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+
+</svg>

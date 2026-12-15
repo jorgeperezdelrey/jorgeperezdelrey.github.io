@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Mesa de soporte · oficina.test</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="desk.css">
+<link rel="canonical" href="https://jorgeperezdelrey.github.io/active-directory/">
+<link rel="alternate" hreflang="es" href="https://jorgeperezdelrey.github.io/active-directory/">
+<link rel="alternate" hreflang="en" href="https://jorgeperezdelrey.github.io/active-directory/en.html">
+</head>
+<body>
+<header><div class="row">
+<svg aria-hidden="true" width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="#7ee5c1" stroke-width="2.4" stroke-linejoin="round"><rect x="14" y="3" width="12" height="10" rx="2"/><path d="M20 13v7M8 26v-6h24v6"/><rect x="2" y="26" width="12" height="10" rx="2"/><rect x="26" y="26" width="12" height="10" rx="2"/></svg>
+<strong class="brand">oficina<span>.test</span></strong>
+<div class="right">Simulador · Active Directory</div>
+<a href="../#active-directory">← Portfolio</a>
+<a class="lang" href="en.html" lang="en" hreflang="en" aria-label="English">EN</a>
+</div></header>
+<main>
+<div class="intro">
+<div><h1>Mesa de soporte</h1><p>Lee las evidencias del ticket y elige qué harías primero.</p></div>
+<div class="progress"><p id="count" aria-live="polite"></p><div id="bar" aria-hidden="true"></div></div>
+</div>
+<div class="layout">
+<nav aria-label="Incidencias"><div class="navHead">Cola de incidencias</div><div style="display:contents" id="tickets"></div></nav>
+<article aria-labelledby="subject">
+<div class="meta"><span class="small" id="category"></span><code id="host"></code></div>
+<h2 id="subject" tabindex="-1"></h2>
+<p class="desc" id="desc"></p>
+<div class="console"><b>Evidencias simuladas</b><pre id="trace"></pre></div>
+<h3 class="question">¿Cuál sería tu siguiente paso?</h3>
+<div id="choices"></div>
+<div role="status" id="feedback" tabindex="-1"></div>
+</article>
+</div>
+</main>
+<footer><span>Datos ficticios. Tus respuestas quedan en el navegador. No se ejecutan comandos.</span><button type="button" id="reset">Reiniciar práctica</button></footer>
+<script id="data" type="application/json">
+[
+  {
+    "area": "DNS",
+    "host": "PC01",
+    "title": "No se encuentra el dominio",
+    "detail": "Al unir PC01 a oficina.test, Windows no localiza el controlador. El equipo llega a la dirección IP del servidor.",
+    "trace": [
+      "PS> ipconfig /all",
+      "IPv4: 192.168.56.113    DNS: 192.168.56.99",
+      "PS> Resolve-DnsName DC01.oficina.test -Server 192.168.56.10",
+      "DC01.oficina.test    A    192.168.56.10"
+    ],
+    "choices": [
+      "Reinstalar el rol DNS en el servidor.",
+      "Revisar el DNS de la tarjeta y la opción 006 de DHCP.",
+      "Volver a crear la cuenta de equipo de PC01."
+    ],
+    "right": 1,
+    "why": "El cliente consulta .99, pero el DNS de DC01 responde en .10. Revisa si la interfaz tiene un valor manual y corrige el origen de la configuración.",
+    "verify": "Tras renovar la concesión, consulta _ldap._tcp.dc._msdcs.oficina.test como SRV sin indicar servidor. Debe devolver DC01."
+  },
+  {
+    "area": "DHCP",
+    "host": "PC01",
+    "title": "El cliente se queda sin IP",
+    "detail": "Después de arrancar la máquina virtual, el equipo obtiene una dirección automática que no pertenece a la subred del laboratorio.",
+    "trace": [
+      "PS> ipconfig",
+      "IPv4: 169.254.27.34",
+      "PS> Get-DhcpServerv4Scope    # DC01",
+      "192.168.56.0    OficinaLab    InActive"
+    ],
+    "choices": [
+      "Confirmar el aislamiento y activar el ámbito de OficinaLab.",
+      "Modificar la zona inversa de DNS.",
+      "Reiniciar el servicio de archivos de DC01."
+    ],
+    "right": 0,
+    "why": "El ámbito está inactivo. Sin una oferta DHCP, el cliente se ha asignado una dirección local de enlace. Revisa antes que ambas máquinas usen el mismo conmutador privado.",
+    "verify": "Renueva la concesión. Comprueba la IP entre .100 y .149, el servidor DNS .10 y la concesión de PC01 en DC01."
+  },
+  {
+    "area": "Permisos",
+    "host": "ana.rios",
+    "title": "Pedidos solo permite leer",
+    "detail": "Ana pertenece a Ventas. Puede consultar Pedidos, pero no puede grabar un pedido nuevo. Su sesión ya incluye el grupo de modificación.",
+    "trace": [
+      "PS> Get-SmbShareAccess -Name Pedidos",
+      "DL_Pedidos_Modify    Allow    Read",
+      "PS> icacls C:\\OficinaLab\\Pedidos",
+      "OFICINA\\DL_Pedidos_Modify:(OI)(CI)(M)"
+    ],
+    "choices": [
+      "Cambiar la directiva del protector de pantalla.",
+      "Volver a agregar a Ana al grupo global de Ventas.",
+      "Ajustar el permiso SMB del grupo de modificación a Change."
+    ],
+    "right": 2,
+    "why": "NTFS admite modificar, pero el recurso SMB limita el acceso a lectura. Los permisos efectivos en red deben satisfacer ambas capas.",
+    "verify": "Desde PC01, ejecuta Test-Client.ps1 como Ana y después como Inés. Solo Ana debe poder escribir en Pedidos."
+  },
+  {
+    "area": "GPO",
+    "host": "ines.vera",
+    "title": "La directiva no se aplica",
+    "detail": "A Inés no le llega la configuración del protector de pantalla. Ana la recibe con normalidad en el mismo ordenador.",
+    "trace": [
+      "PS> Get-ADUser ines.vera | Select-Object DistinguishedName",
+      "CN=ines.vera,CN=Users,DC=oficina,DC=test",
+      "Vínculo: OU=Usuarios,OU=Laboratorio,DC=oficina,DC=test"
+    ],
+    "choices": [
+      "Renovar la dirección IP de PC01.",
+      "Revisar el destino de la cuenta y moverla a la OU Usuarios del laboratorio.",
+      "Volver a unir PC01 al dominio."
+    ],
+    "right": 1,
+    "why": "El contenedor predeterminado Users queda fuera de la OU donde está vinculada la GPO de usuario. Comprueba que la asignación de Inés está autorizada antes de corregirla.",
+    "verify": "Inicia otra sesión como Inés. Revisa gpresult /r y comprueba el valor ScreenSaveTimeOut de 600 segundos."
+  },
+  {
+    "area": "Grupos",
+    "host": "leo.mora",
+    "title": "Manuales sigue sin acceso",
+    "detail": "Leo acaba de incorporarse al grupo de Soporte. El servidor ya refleja el cambio. La sesión de Leo estaba abierta antes de la asignación.",
+    "trace": [
+      "DC01> Get-ADGroupMember GG_Soporte",
+      "leo.mora",
+      "PC01> whoami /groups | findstr GG_Soporte",
+      "(sin resultados)"
+    ],
+    "choices": [
+      "Cerrar la sesión de Leo, volver a entrar y verificar sus grupos.",
+      "Crear otro recurso compartido para Leo.",
+      "Cambiar la dirección IP del servidor."
+    ],
+    "right": 0,
+    "why": "La sesión conserva el token generado antes de la nueva pertenencia. Un inicio de sesión nuevo permite comprobar la asignación sin ampliar permisos.",
+    "verify": "Comprueba GG_Soporte en whoami /groups y ejecuta Test-Client.ps1. Leo debe modificar Manuales y seguir sin acceso a Pedidos."
+  }
+]
+</script>
+<script src="desk.js"></script>
+</body>
+</html>

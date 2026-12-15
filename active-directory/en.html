@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>IT support desk · oficina.test</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="desk.css">
+<link rel="canonical" href="https://jorgeperezdelrey.github.io/active-directory/en.html">
+<link rel="alternate" hreflang="en" href="https://jorgeperezdelrey.github.io/active-directory/">
+<link rel="alternate" hreflang="en" href="https://jorgeperezdelrey.github.io/active-directory/en.html">
+</head>
+<body>
+<header><div class="row">
+<svg aria-hidden="true" width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="#7ee5c1" stroke-width="2.4" stroke-linejoin="round"><rect x="14" y="3" width="12" height="10" rx="2"/><path d="M20 13v7M8 26v-6h24v6"/><rect x="2" y="26" width="12" height="10" rx="2"/><rect x="26" y="26" width="12" height="10" rx="2"/></svg>
+<strong class="brand">oficina<span>.test</span></strong>
+<div class="right">Active Directory simulator</div>
+<a href="../en.html#active-directory">← Portfolio</a>
+<a class="lang" href="./" lang="es" hreflang="es" aria-label="Español">ES</a>
+</div></header>
+<main>
+<div class="intro">
+<div><h1>IT support desk</h1><p>Read the evidence and decide what to do first.</p></div>
+<div class="progress"><p id="count" aria-live="polite"></p><div id="bar" aria-hidden="true"></div></div>
+</div>
+<div class="layout">
+<nav aria-label="Support tickets"><div class="navHead">Ticket queue</div><div style="display:contents" id="tickets"></div></nav>
+<article aria-labelledby="subject">
+<div class="meta"><span class="small" id="category"></span><code id="host"></code></div>
+<h2 id="subject" tabindex="-1"></h2>
+<p class="desc" id="desc"></p>
+<div class="console"><b>Simulated evidence</b><pre id="trace"></pre></div>
+<h3 class="question">What would you do next?</h3>
+<div id="choices"></div>
+<div role="status" id="feedback" tabindex="-1"></div>
+</article>
+</div>
+</main>
+<footer><span>Fictional data. Your answers stay in this browser. No commands are executed.</span><button type="button" id="reset">Start over</button></footer>
+<script id="data" type="application/json">
+[
+  {
+    "area": "DNS",
+    "host": "PC01",
+    "title": "Domain controller not found",
+    "detail": "Windows cannot find the domain controller when PC01 tries to join oficina.test. The client can reach the server by IP address.",
+    "trace": [
+      "PS> ipconfig /all",
+      "IPv4: 192.168.56.113    DNS: 192.168.56.99",
+      "PS> Resolve-DnsName DC01.oficina.test -Server 192.168.56.10",
+      "DC01.oficina.test    A    192.168.56.10"
+    ],
+    "choices": [
+      "Reinstall the DNS role on the server.",
+      "Check the DNS setting on the adapter and DHCP option 006.",
+      "Recreate the computer account for PC01."
+    ],
+    "right": 1,
+    "why": "PC01 queries .99, but DNS on DC01 responds at .10. Check whether a manual setting overrides DHCP before changing the scope.",
+    "verify": "Renew the lease, then look up the SRV record for _ldap._tcp.dc._msdcs.oficina.test using the default resolver. It should return DC01."
+  },
+  {
+    "area": "DHCP",
+    "host": "PC01",
+    "title": "PC01 gets a link-local address",
+    "detail": "After startup, the virtual machine assigns itself an address outside the lab subnet.",
+    "trace": [
+      "PS> ipconfig",
+      "IPv4: 169.254.27.34",
+      "PS> Get-DhcpServerv4Scope    # DC01",
+      "192.168.56.0    OficinaLab    InActive"
+    ],
+    "choices": [
+      "Confirm network isolation and activate the OficinaLab scope.",
+      "Change the reverse DNS zone.",
+      "Restart the file service on DC01."
+    ],
+    "right": 0,
+    "why": "The scope is inactive. Without a DHCP offer, PC01 assigned itself a link-local address. Make sure both VMs use the same private switch before enabling the scope.",
+    "verify": "Renew the lease. Verify an address from .100 to .149, DNS at .10 and an active lease for PC01 on DC01."
+  },
+  {
+    "area": "Permissions",
+    "host": "ana.rios",
+    "title": "Ana can only read orders",
+    "detail": "Ana works in Sales. She can view files in the Pedidos share but cannot save a new order. Her session already includes the group with Modify access.",
+    "trace": [
+      "PS> Get-SmbShareAccess -Name Pedidos",
+      "DL_Pedidos_Modify    Allow    Read",
+      "PS> icacls C:\\OficinaLab\\Pedidos",
+      "OFICINA\\DL_Pedidos_Modify:(OI)(CI)(M)"
+    ],
+    "choices": [
+      "Change the screen saver policy.",
+      "Add Ana to the Sales group again.",
+      "Set the SMB permission for DL_Pedidos_Modify to Change."
+    ],
+    "right": 2,
+    "why": "NTFS grants Modify, but the SMB share only grants Read. Both permission layers must allow a write over the network.",
+    "verify": "Run Test-Client.ps1 on PC01 as Ana, then as Inés. Only Ana should be able to write to Pedidos."
+  },
+  {
+    "area": "Group Policy",
+    "host": "ines.vera",
+    "title": "A user policy is missing",
+    "detail": "Inés does not receive the screen saver policy. The same policy works for Ana on the very same computer.",
+    "trace": [
+      "PS> Get-ADUser ines.vera | Select-Object DistinguishedName",
+      "CN=ines.vera,CN=Users,DC=oficina,DC=test",
+      "Link: OU=Usuarios,OU=Laboratorio,DC=oficina,DC=test"
+    ],
+    "choices": [
+      "Renew the IP address on PC01.",
+      "Check where the account belongs and move it to the Usuarios OU in the lab.",
+      "Rejoin PC01 to the domain."
+    ],
+    "right": 1,
+    "why": "The default Users container is outside the organizational unit linked to the user policy. Confirm the intended placement of the account before moving it.",
+    "verify": "Sign in again as Inés. Check gpresult /r and confirm that ScreenSaveTimeOut is set to 600 seconds."
+  },
+  {
+    "area": "Groups",
+    "host": "leo.mora",
+    "title": "Leo cannot edit manuals",
+    "detail": "Leo just joined the support group. The directory reflects the change, but Leo signed in before the assignment.",
+    "trace": [
+      "DC01> Get-ADGroupMember GG_Soporte",
+      "leo.mora",
+      "PC01> whoami /groups | findstr GG_Soporte",
+      "(no results)"
+    ],
+    "choices": [
+      "Have Leo sign out and back in, then check his groups.",
+      "Create another file share for Leo.",
+      "Change the IP address of the server."
+    ],
+    "right": 0,
+    "why": "The existing session still uses the access token issued before the group change. Signing in again refreshes group membership without granting extra permissions.",
+    "verify": "Check for GG_Soporte in whoami /groups and run Test-Client.ps1. Leo should be able to modify Manuales and still have no access to Pedidos."
+  }
+]
+</script>
+<script src="desk.js"></script>
+</body>
+</html>

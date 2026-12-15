@@ -35,6 +35,10 @@ function highlight() {
   if (!location.hash) language.href = targetLang + (index ? navItems[index].hash : '');
 }
 function syncLanguage() {
+  if (location.hash === '#active-directory') {
+    language.href = targetLang + location.hash;
+    return;
+  }
   const section = navItems.find(item => item.hash === location.hash);
   language.href = targetLang + (section ? section.hash : '');
 }
